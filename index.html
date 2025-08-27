@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Weekend Surf Advisor – Stavoren</title>
+  <meta name="description" content="Zelflerende multimodel surfverwachting voor Stavoren. Mobiel geoptimaliseerd, ensemble voor zaterdag & zondag." />
+  <link rel="preconnect" href="https://api.open-meteo.com" crossorigin>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <div class="wrap">
+      <div class="brand" aria-label="Website titel">
+        <span class="logo" aria-hidden="true">🌊💨</span>
+        <div>
+          <h1>Weekend Surf Advisor</h1>
+          <p class="spot">Stavoren • 30–31 aug 2025</p>
+        </div>
+      </div>
+      <button id="refresh" class="btn" aria-label="Ververs voorspelling">Vernieuwen</button>
+    </div>
+  </header>
+
+  <main class="wrap" role="main">
+    <!-- DAG 1 -->
+    <section class="day-card" aria-labelledby="sat-title">
+      <div class="day-head">
+        <h2 id="sat-title">Zaterdag 30 augustus <span id="wx-sat" class="wx" aria-hidden="true">⛅</span></h2>
+        <div class="rel" aria-label="Betrouwbaarheid">
+          <div class="rel-bar" aria-hidden="true"><div id="rel-sat" class="rel-fill" style="width:0%"></div></div>
+          <div id="relpct-sat" class="relpct" aria-live="polite">0%</div>
+          <div id="stars-sat" class="stars" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p id="advice-sat" class="advice" aria-live="polite">Advies laden…</p>
+      <div class="overview">
+        <table class="ens-table" aria-label="Ensemble overzicht zaterdag">
+          <thead><tr><th>Tijd</th><th>Richting</th><th>Wind (kn)</th><th>Vlaag</th></tr></thead>
+          <tbody id="table-sat"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- DAG 2 -->
+    <section class="day-card" aria-labelledby="sun-title">
+      <div class="day-head">
+        <h2 id="sun-title">Zondag 31 augustus <span id="wx-sun" class="wx" aria-hidden="true">⛅</span></h2>
+        <div class="rel" aria-label="Betrouwbaarheid">
+          <div class="rel-bar" aria-hidden="true"><div id="rel-sun" class="rel-fill" style="width:0%"></div></div>
+          <div id="relpct-sun" class="relpct" aria-live="polite">0%</div>
+          <div id="stars-sun" class="stars" aria-hidden="true"></div>
+        </div>
+      </div>
+      <p id="advice-sun" class="advice" aria-live="polite">Advies laden…</p>
+      <div class="overview">
+        <table class="ens-table" aria-label="Ensemble overzicht zondag">
+          <thead><tr><th>Tijd</th><th>Richting</th><th>Wind (kn)</th><th>Vlaag</th></tr></thead>
+          <tbody id="table-sun"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- UITLEG -->
+    <section class="accordion">
+      <details>
+        <summary>Uitleg & methodiek</summary>
+        <div class="body">
+          <p><strong>Zelflerend ensemble:</strong> per model corrigeren we een recente <em>bias</em> (laatste 48–72 uur) t.o.v. een referentie (Open-Meteo Best-Match). Daarna krijgen modellen een <em>gewicht</em> op basis van recente fout (RMSE) én een kust/prior voor Stavoren (korte termijn meer gewicht voor HARMONIE/ICON-D2).</p>
+          <p>Advies kiest het <strong>beste 3-uursvenster tussen 07:00–20:00</strong> o.b.v. score: hoge gemiddelde wind en lage vlagerigheid (penalty op <code>vlaag − wind</code>). We tonen richting + shore-indicatie.</p>
+          <h3>Gebruikte modellen (deze run)</h3>
+          <table class="models" aria-label="Gebruikte modellen">
+            <thead><tr><th>Naam</th><th>ID</th></tr></thead>
+            <tbody id="models-used"></tbody>
+          </table>
+          <p class="disclaimer"><strong>Disclaimer:</strong> Verwachting; lokale effecten en buien kunnen afwijken. Check altijd actuele situatie.</p>
+        </div>
+      </details>
+    </section>
+
+    <!-- WINDY (lazy, live-only) -->
+    <section class="map-card">
+      <h2>Live windkaart</h2>
+      <div class="map-wrap">
+        <iframe id="windy" title="Windy kaart Stavoren" loading="lazy"
+          data-src="https://embed.windy.com/embed2.html?lat=52.8852&lon=5.3589&time=now&overlay=wind&level=surface&zoom=12&marker=true&detail=false&menu=&message=false&pressure=false&type=map&location=coordinates&metricWind=kt&metricTemp=%C2%B0C&radarRange=-1"></iframe>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap">
+    <small>© 2025 Weekend Surf Advisor — Data: Open-Meteo · Kaart: Windy</small>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

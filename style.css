@@ -1,0 +1,57 @@
+/* Mobile-first, high-contrast, clamp fonts */
+:root{
+  --bg:#0b1220;
+  --card:#0f172a;
+  --text:#e5e7eb;
+  --muted:#9ca3af;
+  --ok:#16a34a; --warn:#eab308; --bad:#ef4444;
+  --maxw: 960px;
+}
+
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Arial}
+
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 1rem}
+
+.topbar{position:sticky;top:0;z-index:10;background:#0b1220cc;border-bottom:1px solid #0b122033;backdrop-filter:blur(8px)}
+.topbar .wrap{display:flex;align-items:center;justify-content:space-between;padding:.75rem 1rem}
+.brand{display:flex;gap:.6rem;align-items:center}
+.logo{font-size:clamp(1.2rem,2.5vw,1.6rem)}
+h1{font-size:clamp(1.05rem,3.8vw,1.3rem);margin:0}
+.spot{margin:.1rem 0 0;color:var(--muted);font-size:clamp(.78rem,2.8vw,.9rem)}
+.btn{background:#111827;border:1px solid #1f2937;color:var(--text);padding:.45rem .7rem;border-radius:.6rem}
+
+main{display:flex;flex-direction:column;gap:1rem;margin-top:1rem}
+
+.day-card, .map-card, .accordion details{
+  background:var(--card); border:1px solid #0b122033;
+  border-radius:16px; padding:1rem; box-shadow:0 10px 25px #0005;
+}
+
+.day-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap}
+h2{margin:0;font-size:clamp(1rem,3.6vw,1.15rem)}
+.wx{margin-left:.35rem}
+.rel{display:flex;align-items:center;gap:.5rem}
+.rel-bar{width:120px;height:8px;background:#1f2937;border-radius:999px;overflow:hidden}
+.rel-fill{height:100%;background:linear-gradient(90deg,var(--bad),var(--warn),var(--ok));}
+.relpct{font-size:clamp(.78rem,2.6vw,.9rem);min-width:2.6rem;text-align:right}
+.stars{display:flex;gap:2px;font-size:clamp(.9rem,3vw,1.1rem)}
+.star.on{color:#facc15}.star.off{color:#374151}
+
+.advice{margin:.55rem 0 0;color:#d1d5db;font-size:clamp(.92rem,3.5vw,1rem);line-height:1.45}
+
+.ens-table{width:100%;border-collapse:collapse;margin-top:.6rem;font-size:clamp(.85rem,3vw,.95rem)}
+.ens-table th,.ens-table td{border-bottom:1px solid #1f2937;padding:.5rem .35rem;text-align:left}
+.ens-table td.nowrap{white-space:nowrap}
+.ens-table tr:hover{background:#0b122033}
+
+.models{width:100%;border-collapse:collapse}
+.models th,.models td{border-bottom:1px solid #1f2937;padding:.45rem .35rem;text-align:left;font-size:clamp(.84rem,3vw,.95rem)}
+
+.accordion summary{cursor:pointer;font-weight:700}
+.accordion .body{margin-top:.6rem;color:#d1d5db}
+
+.map-wrap{aspect-ratio: 16/9; width:100%; border:1px solid #1f2937; border-radius:12px; overflow:hidden}
+iframe#windy{width:100%;height:100%;border:0}
+
+footer{color:#9ca3af;text-align:center;padding:1rem 0 2rem}
